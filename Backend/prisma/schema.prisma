@@ -17,6 +17,7 @@ model User {
   email String
   provider AuthProvider
   name String
+  supabaseId String
   conversations Conversation[]
 }
 

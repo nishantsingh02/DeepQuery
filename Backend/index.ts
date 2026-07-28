@@ -2,6 +2,7 @@ import express from "express";
 const { tavily } = require("@tavily/core");
 import OpenAI from "openai";
 import { PROMPT_TEMPLATE, SYSTEM_PROMPT } from "./prompt";
+import { prisma } from "./db";
 
 const app = express();
 const client = tavily({ apiKey: process.env.TAVILY_API_KEY });
@@ -14,7 +15,7 @@ const openai = new OpenAI({
 app.use(express.json());
 
 app.post("/singup" , async (req, res) => {
-
+  
 })
 
 app.post("/singin" , async (req, res) => {
