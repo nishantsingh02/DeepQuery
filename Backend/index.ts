@@ -13,7 +13,25 @@ const openai = new OpenAI({
 
 app.use(express.json());
 
-app.post("/conversation", async (req, res) => {
+app.post("/singup" , async (req, res) => {
+
+})
+
+app.post("/singin" , async (req, res) => {
+    
+})
+
+// past convo title for side bar
+app.get("/conversations" , async (req, res) => {
+    
+})
+
+// past convo 
+app.get("/conversation/:conversationId" , async (req, res) => {
+    
+})
+
+app.post("/deepquery_ask", async (req, res) => {
   // get the query from the user
   const query = req.body.query; // todo: give me the best rust resources => rust resources
 
@@ -28,14 +46,13 @@ app.post("/conversation", async (req, res) => {
 
   const webSearchResult = webSearchResponse.results;
 
-  // do some context engineerring on the prompt + web search resoponse
-
-  // hit the LLM and stream back the response
+  // do some context engineerring on the prompt + web search resoponse (DONE)
   const prompt = PROMPT_TEMPLATE.replace(
     "{{WEB_SEARCH_RESULTS}}",
     JSON.stringify(webSearchResult),
   ).replace("{{USER_QUERY}}", query);
 
+  // hit the LLM and stream back the response
   const completion = await openai.chat.completions.create({
     model: "openai/gpt-oss-20b",
     messages: [
@@ -57,11 +74,27 @@ app.post("/conversation", async (req, res) => {
   // also stream back the sources and thge follow up questions (which we can get from another parallel LLM call)
 
   // webSearchResult.forEach((result: any) => res.write(JSON.stringify(result)));
-  res.write(JSON.stringify(webSearchResult.map((result: any) => ({ url: result.url }))));
+  res.write(
+    JSON.stringify(webSearchResult.map((result: any) => ({ url: result.url }))),
+  );
 
-res.write("\n</source>\n")
+  res.write("\n</source>\n");
   // closed the stream
   res.end();
 });
 
+app.post("/deepquery_ask/follow_up", async (req,res) => {
+    // get the existing caht from the db
+    // forword the full histry to the llm
+    // do context engineering here
+    // stream the response to the user
+
+})
+
 app.listen(3000);
+
+
+// add auth 
+// add a database layer using supabase
+// add a credit system (user/credit/conversation table)
+// add stripe payment

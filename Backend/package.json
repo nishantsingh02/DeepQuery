@@ -6,14 +6,19 @@
   "devDependencies": {
     "@types/bun": "latest",
     "@types/express": "^5.0.6",
-    "express": "^5.2.1"
+    "@types/pg": "^8.20.0",
+    "express": "^5.2.1",
+    "prisma": "^7.9.0"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.9.0",
+    "@prisma/client": "^7.9.0",
     "@tavily/core": "^0.7.6",
     "openai": "^6.49.0",
+    "pg": "^8.22.0",
     "zod": "^4.4.3"
   }
 }
