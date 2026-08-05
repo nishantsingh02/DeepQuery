@@ -57,15 +57,15 @@ export function FollowUps({
 }) {
   if (!questions.length) return null;
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
       {questions.map((q, i) => (
         <button
           key={i}
           onClick={() => onPick(q)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-muted-foreground/20 bg-background px-3 py-1.5 text-left text-xs text-foreground/80 transition-colors hover:border-primary hover:text-primary"
+          className="inline-flex w-full items-center gap-1.5 rounded-lg border border-muted-foreground/20 bg-background px-3 py-2.5 text-left text-xs text-foreground/80 transition-colors hover:border-primary hover:text-primary sm:w-auto sm:rounded-full sm:py-1.5"
         >
           <MessageSquare className="size-3 shrink-0" />
-          <span>{q}</span>
+          <span className="min-w-0">{q}</span>
         </button>
       ))}
     </div>
@@ -82,7 +82,7 @@ export function MessageBubble({
   if (msg.role === "user") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-secondary px-4 py-2.5 text-sm leading-6">
+        <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-secondary px-3.5 py-2.5 text-sm leading-6 sm:max-w-[80%] sm:px-4">
           {msg.content}
         </div>
       </div>
@@ -90,8 +90,8 @@ export function MessageBubble({
   }
 
   return (
-    <div className="flex flex-col">
-      <div className="prose prose-neutral max-w-none dark:prose-invert prose-pre:overflow-x-auto">
+    <div className="flex min-w-0 flex-col">
+      <div className="prose prose-neutral max-w-none break-words dark:prose-invert prose-pre:overflow-x-auto prose-pre:max-w-full">
         <Markdown content={msg.content} />
       </div>
       {msg.streaming && (

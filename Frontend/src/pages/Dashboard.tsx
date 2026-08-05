@@ -260,7 +260,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="flex h-screen">
+    <div className="flex h-dvh overflow-hidden">
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -276,7 +276,7 @@ export default function Dashboard() {
       />
 
       <main className="flex min-w-0 flex-1 flex-col lg:pl-72">
-        <header className="flex items-center gap-3 px-4 py-3 lg:px-6">
+        <header className="flex min-h-12 items-center gap-3 px-3 py-2 lg:px-6">
           <button
             onClick={() => setSidebarOpen(true)}
             aria-label="Open sidebar"
@@ -284,13 +284,13 @@ export default function Dashboard() {
           >
             <Menu className="size-5" />
           </button>
-          <div className="text-sm font-medium">{conversationId ? "Conversation" : "New chat"}</div>
+          <div className="truncate text-sm font-medium">{conversationId ? "Conversation" : "New chat"}</div>
         </header>
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto">
-          <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain">
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-3 py-6 sm:px-6">
             {messages.length === 0 && (
-              <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
+              <div className="flex flex-col items-center justify-center gap-3 px-4 py-20 text-center sm:py-24">
                 <h1 className="text-2xl font-semibold tracking-tight">
                   Deep Query
                 </h1>
