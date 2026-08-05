@@ -12,6 +12,8 @@ export interface ParsedResult {
   followUps: string[];
   /** Source URLs parsed from the <Sources>...</source> trailer. */
   sources: Source[];
+  /** Conversation id echoed back by the backend after </source>. */
+  conversationId?: string;
 }
 
 const ANSWER_RE = /<ANSWER>([\s\S]*?)<\/ANSWER>/i;
@@ -81,7 +83,10 @@ export function parseLLMResponse(text: string): ParsedResult {
     }
   }
 
-  return { raw, answer, followUps, sources };
+  // Conversation id echoed after the </source> trailer
+  const convId = text.match(/<conversationId>\s*([\s\S]*?)\s*<\/conversationId>/i);
+
+  return { raw, answer, followUps, sources, conversationId: convId?.[1]?.trim() };
 }
 
 /** Extract the human-facing answer from an <ANSWER>...</ANSWER> wrapper if present. */

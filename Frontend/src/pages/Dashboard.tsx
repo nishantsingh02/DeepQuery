@@ -124,7 +124,7 @@ export default function Dashboard() {
 
       let accumulated = "";
       try {
-        await streamAsk(
+        const full = await streamAsk(
           "/deepquery_ask",
           { query: text },
           token,
@@ -149,6 +149,9 @@ export default function Dashboard() {
           },
           abort.signal,
         );
+
+        const parsed = parseLLMResponse(full);
+        if (parsed.conversationId) setConversationId(parsed.conversationId);
       } catch (err: any) {
         console.error(err);
         setMessages((prev) =>
