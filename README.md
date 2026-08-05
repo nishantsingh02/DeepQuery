@@ -1,6 +1,6 @@
-# Perplexity
+# DeepQuery
 
-A Perplexity-style AI search assistant. Ask a question → we search the web for sources → stream a synthesized, source-backed LLM answer with follow-up questions.
+A DeepQuery - AI search assistant. Ask a question → we search the web for sources → stream a synthesized, source-backed LLM answer with follow-up questions.
 
 ![stack](https://img.shields.io/badge/stack-Bun%20%2B%20React%20%2B%20Express%20%2B%20Prisma%20%2B%20Supabase-000)
 
