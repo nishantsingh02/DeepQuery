@@ -16,7 +16,11 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.0",
     "@prisma/client": "^7.9.0",
+    "@supabase/supabase-js": "^2.112.0",
     "@tavily/core": "^0.7.6",
+    "@types/cors": "^2.8.19",
+    "axios": "^1.19.0",
+    "cors": "^2.8.6",
     "openai": "^6.49.0",
     "pg": "^8.22.0",
     "zod": "^4.4.3"
