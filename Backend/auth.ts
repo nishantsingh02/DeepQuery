@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import { createSupabaseClient } from "./client";
-import { prisma } from "./db";
+import { createSupabaseClient } from "./client.js";
+import { prisma } from "./db.js";
 
 // declare the type of userId globally
 declare global {
@@ -18,6 +18,9 @@ export async function middleware(req: Request, res: Response, next: NextFunction
 
     const data = await client.auth.getUser(token)
     const userId = data.data.user?.id
+    if (!userId) {
+        console.log(`[auth] rejected. tokenType=${typeof token} len=${token?.length} error=${data.error?.message}`);
+    }
     if(userId) {
        try {
          // two way sync for the supabse databse for the auth user

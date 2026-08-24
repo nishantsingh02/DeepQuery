@@ -110,6 +110,12 @@ console.log("\n🚀 Starting build process...\n");
 const cliConfig = parseArgs();
 const outdir = cliConfig.outdir || path.join(process.cwd(), "dist");
 
+const envDefines = Object.fromEntries(
+  Object.entries(process.env)
+    .filter(([key]) => key.startsWith("BUN_PUBLIC_"))
+    .map(([key, value]) => [`process.env.${key}`, JSON.stringify(value)]),
+);
+
 if (existsSync(outdir)) {
   console.log(`🗑️ Cleaning previous build at ${outdir}`);
   await rm(outdir, { recursive: true, force: true });
@@ -131,6 +137,7 @@ const result = await Bun.build({
   sourcemap: "linked",
   define: {
     "process.env.NODE_ENV": JSON.stringify("production"),
+    ...envDefines,
   },
   ...cliConfig,
 });

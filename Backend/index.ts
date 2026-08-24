@@ -1,9 +1,10 @@
 import express from "express";
 import { tavily } from "@tavily/core";
 import OpenAI from "openai";
-import { PROMPT_TEMPLATE, SYSTEM_PROMPT } from "./prompt";
-import { prisma } from "./db";
-import { middleware } from "./middleware";
+import { PROMPT_TEMPLATE, SYSTEM_PROMPT } from "./prompt.js";
+import { prisma } from "./db.js";
+import { middleware } from "./auth.js";
+import { createSupabaseClient } from "./client.js";
 import cors from "cors"
 
 const app = express();
@@ -16,6 +17,33 @@ const openai = new OpenAI({
 
 app.use(express.json());
 app.use(cors())
+
+// temporary debug route — remove after auth issue is resolved
+const debugSupabase = createSupabaseClient();
+app.get("/_debug_auth", async (req, res) => {
+  const token = req.headers.authorization;
+  let result;
+  try {
+    const { data, error } = await debugSupabase.auth.getUser(token ?? undefined);
+    result = { hasUser: !!data?.user, userId: data?.user?.id ?? null, error: error?.message ?? null };
+  } catch (e: any) {
+    result = { threw: String(e?.message ?? e) };
+  }
+  let dbResult;
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    dbResult = "ok";
+  } catch (e: any) {
+    dbResult = String(e?.message ?? e).slice(0, 300);
+  }
+  res.json({
+    receivedHeader: typeof token === "string" ? `${token.slice(0, 24)}...len=${token.length}` : token,
+    supabaseUrlSet: !!process.env.BUN_PUBLIC_SUPABASE_URL,
+    supabaseKeyLen: (process.env.BUN_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "").length,
+    result,
+    dbResult,
+  });
+});
 
 app.post("/singup", middleware, async (req, res) => {
   // auth is handled by supabase oauth; the middleware validates the token
