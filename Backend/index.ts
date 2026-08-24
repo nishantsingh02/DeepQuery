@@ -1,5 +1,5 @@
 import express from "express";
-const { tavily } = require("@tavily/core");
+import { tavily } from "@tavily/core";
 import OpenAI from "openai";
 import { PROMPT_TEMPLATE, SYSTEM_PROMPT } from "./prompt";
 import { prisma } from "./db";
@@ -284,7 +284,11 @@ app.post("/deepquery_ask/follow_up",middleware, async (req,res) => {
     res.end();
 })
 
-app.listen(3001);
+if (!process.env.VERCEL) {
+  app.listen(3001);
+}
+
+export default app;
 
 
 // add auth 
